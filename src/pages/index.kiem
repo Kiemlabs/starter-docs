@@ -1,0 +1,5 @@
+<Book data-bind-meta="meta" data-bind-nav="nav">
+  <Lesson data-bind-page="current" data-bind-number="number" data-bind-next="next">
+    <div data-markdown="body" />
+  </Lesson>
+</Book>

@@ -1,0 +1,14 @@
+<p class="eyebrow">Guide / {{ props.number }}</p>
+<h1>{{ props.page.title }}</h1>
+<p class="intro">{{ props.page.description }}</p>
+<fieldset>
+  <legend>Live example</legend>
+  <label><input type="radio" name="gap" value="s"> Small</label>
+  <label><input type="radio" name="gap" value="m" checked> Medium</label>
+  <label><input type="radio" name="gap" value="l"> Large</label>
+  <div class="sample">
+    <div data-bind-class="props.page.demo"><span>Type</span><span>Colour</span><span>Space</span><span>Shape</span></div>
+  </div>
+</fieldset>
+<slot />
+<a class="next" data-bind-href="props.next.href">Continue to {{ props.next.title }} <span aria-hidden="true">→</span></a>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ props.meta.title }}</title>
+    <meta name="description" data-bind-content="props.meta.description">
+    <link rel="canonical" data-bind-href="props.meta.url">
+    <meta property="og:url" data-bind-content="props.meta.url">
+    <meta property="og:title" data-bind-content="props.meta.title">
+    <meta property="og:description" data-bind-content="props.meta.description">
+    <meta property="og:image" data-bind-content="props.meta.image">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/trellis.css">
+  </head>
+  <body>
+    <a class="skip" href="#chapter">Skip to content</a>
+    <header>
+      <a class="brand" href="/"><img src="/trellis.svg" width="36" height="36" alt="">Trellis</a>
+      <span>CSS / v1.0</span>
+      <a class="download" href="/trellis.css" download>Get the CSS ↓</a>
+    </header>
+    <div class="frame">
+      <aside>
+        <div id="search" hidden>
+          <label for="query">Search the guide</label>
+          <input type="search" id="query" placeholder="Try “cards”">
+          <div role="status" id="results"></div>
+        </div>
+        <nav aria-label="Chapters">
+          <a data-each="item of props.nav" data-bind-href="item.href" data-bind-aria-current="item.active" data-bind-data-terms="item.terms">{{ item.title }}</a>
+        </nav>
+      </aside>
+      <main id="chapter"><slot /></main>
+    </div>
+    <script type="module" src="/search.mjs"></script>
+  </body>
+</html>
